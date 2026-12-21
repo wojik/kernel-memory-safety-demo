@@ -11,12 +11,13 @@ Repozytorium towarzyszące prezentacji na temat mechanizmów ochrony pamięci w 
 
 ## Scenariusze demonstracyjne
 
-| Polecenie | Mechanizm | Opis błędu |
+| Polecenie&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Mechanizm | Opis błędu |
 |---|---|---|
 | `/trigger 1` | KASAN | **Use-After-Free** – odczyt bufora `data` oraz wskaźnika `callback` po wywołaniu `kfree()`. |
 | `/trigger 2` | KASAN | **Slab Out-of-Bounds** – zapis 48 bajtów do 40-bajtowego obiektu `struct demo_obj` (kubełek `kmalloc-64`). |
 | `/trigger 3` | KASAN | **Stack Out-of-Bounds** – przepełnienie lokalnego bufora `stack_buf[16]` przechwycone przez `__asan_memset` przed wyjściem z funkcji. |
 | `/trigger 4` | Stack Protector | **Kernel Panic** – funkcja `trigger_stack_canary` z `__no_kasan_or_inline` nadpisuje kanarka na stosie, wywołując `__stack_chk_fail()`. |
+
 
 ## Konfiguracja jądra (`.config`)
 
